@@ -1,6 +1,6 @@
 # evergreen-valley
 
-Modpack pour **Stardew Valley** (SMAPI), hébergé sur l'organisation [nexolud](https://github.com/nexolud).
+Modpack pour **Stardew Valley 1.6** (SMAPI), hébergé sur l'organisation [nexolud](https://github.com/nexolud).
 
 ## Prérequis
 
