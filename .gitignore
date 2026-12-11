@@ -1,0 +1,27 @@
+# OS / éditeur
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.code-workspace
+
+# Task (go-task) cache
+.task/
+
+# SMAPI / Stardew Valley
+# Logs et caches générés par SMAPI
+smapi-internal-logs/
+*.log
+# Sauvegardes de jeu (ne jamais versionner)
+Saves/
+
+# Stardew Valley modpack : artefacts temporaires
+*.zip
+*.7z
+
+# Variables d'environnement locales
+.env
+.env.local

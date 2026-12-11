@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+dotenv: ['.env']
+
+includes:
+  docker: ./taskfiles/docker/Taskfile.yml
+  utils: ./taskfiles/utils/Taskfile.yml
+  env: ./taskfiles/env/Taskfile.yml
+  nodejs: ./taskfiles/nodejs/Taskfile.yml
+  download: ./taskfiles/download/Taskfile.yml
+  help: ./taskfiles/help/Taskfile.yml
+  apache: ./taskfiles/apache/Taskfile.yml
+  lint: ./taskfiles/lint/Taskfile.yml
+
+vars:
+  PROJECT_NAME: '{{.PROJECT_NAME | default "evergreen-valley"}}'
+  ENVIRONMENT: '{{.ENVIRONMENT | default "development"}}'
+
+tasks:
+  default:
+    desc: "Affiche l'aide et les taches disponibles"
+    silent: true
+    cmds:
+      - echo "evergreen-valley - modpack Stardew Valley"
+      - echo ""
+      - task --list
