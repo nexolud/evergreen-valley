@@ -5,12 +5,14 @@
   },
   "$schema": "https://unpkg.com/release-it/schema/release-it.json",
   "github": {
-    "release": true
+    "release": true,
+    "assets": ["evergreen-valley-mods.zip"]
   },
   "npm": {
     "publish": false
   },
   "hooks": {
-    "before:init": "task lint:all"
+    "before:init": "task lint:all",
+    "before:release": "zip -r -q evergreen-valley-mods.zip mods/"
   }
 }
