@@ -22,3 +22,89 @@ tasks:
       - echo "evergreen-valley - modpack Stardew Valley"
       - echo ""
       - task --list
+
+  mods:download:
+    desc: "Télécharge les mods Nexus (mods.json) dans download/ et les extrait dans mods/"
+    silent: true
+    cmds:
+      - python3 scripts/download_mods.py
+
+  mods:download:force:
+    desc: "Re-télécharge tous les mods (FORCE=1)"
+    silent: true
+    cmds:
+      - FORCE=1 python3 scripts/download_mods.py
+
+  mods:extract:
+    desc: "Extrait toutes les archives de download/ dans mods/"
+    silent: true
+    cmds:
+      - python3 scripts/download_mods.py --extract-only
+
+  mods:download:manual:
+    desc: "Télécharge les mods avec pause manuelle entre chaque (Entrée)"
+    silent: true
+    cmds:
+      - MANUAL_PAUSE=1 DOWNLOAD_DELAY=0 python3 scripts/download_mods.py
+
+  mods:list:
+    desc: "Affiche la liste des mods (markdown) pour mise à jour du README"
+    silent: true
+    cmds:
+      - |
+        python3 -c "
+        import json
+        with open('mods.json') as f:
+            raw = json.load(f)
+        for item in raw:
+            mid = item if isinstance(item, int) else item['id']
+            name = None if isinstance(item, int) else item.get('name')
+            print(f'- {name or (\"Mod \" + str(mid))} (Nexus ID: {mid})')
+        "
+
+  mods:add:
+    desc: "Ajoute un mod (ID Nexus) à mods.json (MOD_ID=123 [MOD_NAME=\"...\"])"
+    silent: true
+    vars:
+      MOD_ID: '{{.MOD_ID | default ""}}'
+      MOD_NAME: '{{.MOD_NAME | default ""}}'
+    preconditions:
+      - sh: '[ -n "{{.MOD_ID}}" ]'
+        msg: "MOD_ID est requis (ex. task mods:add MOD_ID=169)"
+    cmds:
+      - |
+        python3 -c "
+        import json, os, sys, urllib.request
+        path = 'mods.json'
+        with open(path) as f:
+            raw = json.load(f)
+        # Normaliser en liste d'objets {id, name}
+        mods = []
+        for item in raw:
+            if isinstance(item, int):
+                mods.append({'id': item, 'name': None})
+            elif isinstance(item, dict):
+                mods.append({'id': int(item['id']), 'name': item.get('name')})
+        mid = int(sys.argv[1])
+        name = sys.argv[2].strip() if len(sys.argv) > 2 else ''
+        if any(m['id'] == mid for m in mods):
+            print('ℹ️  mod', mid, 'déjà présent')
+            sys.exit(0)
+        # Récupérer le nom depuis l'API si non fourni
+        if not name:
+            key = os.environ.get('NEXUS_API_KEY', '').strip()
+            if key:
+                try:
+                    req = urllib.request.Request(
+                        'https://api.nexusmods.com/v1/games/stardewvalley/mods/' + str(mid),
+                        headers={'apikey': key, 'Accept': 'application/json'})
+                    with urllib.request.urlopen(req, timeout=15) as r:
+                        name = json.loads(r.read().decode()).get('name')
+                except Exception as e:
+                    print('⚠️  nom non récupéré:', e)
+        mods.append({'id': mid, 'name': name or ('Mod ' + str(mid))})
+        with open(path, 'w') as f:
+            json.dump(mods, f, indent=2, ensure_ascii=False)
+            f.write('\n')
+        print('✅ mod', mid, '-', mods[-1]['name'], 'ajouté à', path)
+        " "{{.MOD_ID}}" "{{.MOD_NAME}}"

@@ -21,12 +21,33 @@ Puis copier le contenu du dossier `mods/` (à venir) dans le dossier `Mods/` de 
 
 ```
 evergreen-valley/
-├── mods/          # Mods du pack (à venir)
+├── mods/          # Mods du pack (extraits)
+├── download/      # Archives téléchargées (ignoré par git)
+├── mods.json      # Liste des IDs de mods Nexus à télécharger
+├── scripts/       # Scripts utilitaires
 ├── config/        # Configurations (à venir)
 ├── taskfiles/     # Submodule koromerzhin/taskfiles (tâches Task)
 ├── Taskfile.yml   # Tâches du projet
 ├── README.md
 └── LICENSE
+```
+
+## Mods inclus
+
+- TimeSpeed (Nexus ID: 169)
+- NPC Map Locations (Nexus ID: 239)
+- CJB Cheats Menu (Nexus ID: 4)
+
+## Téléchargement des mods
+
+Les mods sont récupérés depuis Nexus Mods à partir de `mods.json`
+(liste d'IDs de mods). Nécessite une clé API Nexus
+(voir [docs/nexus-api-key.md](docs/nexus-api-key.md)) :
+
+```bash
+export NEXUS_API_KEY=xxxx
+task mods:download          # télécharge + extrait
+task mods:download:force    # force le re-téléchargement
 ```
 
 ## Contribution

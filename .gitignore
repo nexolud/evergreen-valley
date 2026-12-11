@@ -21,7 +21,12 @@ Saves/
 # Stardew Valley modpack : artefacts temporaires
 *.zip
 *.7z
+download/
+mods/
 
 # Variables d'environnement locales
 .env
 .env.local
+
+# Node.js
+node_modules/__pycache__/

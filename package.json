@@ -1,0 +1,12 @@
+{
+  "name": "evergreen-valley",
+  "version": "0.0.0",
+  "description": "Modpack Stardew Valley (SMAPI) - evergreen-valley",
+  "private": true,
+  "scripts": {
+    "release": "release-it"
+  },
+  "devDependencies": {
+    "release-it": "21.1.*"
+  }
+}
