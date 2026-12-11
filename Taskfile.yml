@@ -4,13 +4,11 @@ version: '3'
 dotenv: ['.env']
 
 includes:
-  docker: ./taskfiles/docker/Taskfile.yml
   utils: ./taskfiles/utils/Taskfile.yml
   env: ./taskfiles/env/Taskfile.yml
   nodejs: ./taskfiles/nodejs/Taskfile.yml
   download: ./taskfiles/download/Taskfile.yml
   help: ./taskfiles/help/Taskfile.yml
-  apache: ./taskfiles/apache/Taskfile.yml
   lint: ./taskfiles/lint/Taskfile.yml
 
 vars:
