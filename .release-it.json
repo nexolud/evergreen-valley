@@ -10,7 +10,8 @@
   },
   "npm": {
     "publish": false,
-    "ignoreVersion": true
+    "ignoreVersion": true,
+    "allowSameVersion": true
   },
   "hooks": {
     "before:init": "cd taskfiles && task lint:all",
